@@ -1,54 +1,44 @@
 # healthcare-claims-etl
 
-De-identified claims ingestion and encounter normalization with validation rejection output.
+Synthetic healthcare claims ingestion portfolio implementation aligned with a Senior Data Engineer skill set.
 
-## Stack and design
+## What is included
 
-Python, SQL, ADF/Databricks pipeline design. The runnable core is deliberately kept lightweight and dependency-free so the project can be tested locally without cloud credentials. Cloud products described here are architectural targets or integration examples **unless actual integration code is present**.
+- A runnable Python pipeline and modular package (`healthcare_claims_etl/`).
+- Synthetic CSV/JSON sample assets, data contracts, and SQL transformation templates.
+- Unit tests, local smoke-test scripts, and GitHub Actions CI.
+- Architecture, operational, security, testing, and deployment documentation.
+- Docker and Terraform scaffolding. Terraform uses `terraform_data` only and does not provision billable cloud resources.
 
-## Architecture
+## Quick start
 
-`data/sample.csv` → `pipeline.py` (validation and transformations) → `output.json` (inspection/reconciliation output)
-
-Input example: fictional claim identifiers.
-
-## Quickstart
-
-Requires Python 3.10 or newer. From the repository root:
+Requires Python 3.10+; the local core uses the Python standard library.
 
 ```bash
 python cli.py
 python -m unittest discover -s tests -v
 ```
 
-Output is written to `output.json`; customize paths with:
+The pipeline writes `output.json`. To provide another input file:
 
 ```bash
-python cli.py --input data/sample.csv --output output.json
+python cli.py --input data/records.csv --output output.json
 ```
 
-## Implementation notes
+## Project structure
 
-- Functional logic is in `pipeline.py`, separate from the CLI.
-- Includes a representative dataset, automated unit tests, and a CI workflow.
-- No external services or credentials are required for the demo run.
-- Run against a larger synthetic dataset and record timing/data-quality results before describing performance improvements.
+- `pipeline.py`, `cli.py` — runnable pipeline and command-line interface
+- `healthcare_claims_etl/` — configuration, validation, transformations, metrics, lineage, reconciliation, and domain modules
+- `data/` — synthetic datasets; no production or personal data
+- `sql/` — staging, curation, quality, reconciliation, and performance SQL templates
+- `tests/` — pipeline and modular unit tests
+- `docs/` — architecture and operating guidance
+- `infra/` — safe Terraform planning scaffold
+- `examples/` — notebook walkthrough
 
-## Repository layout
+## Scope and accuracy
 
-- `pipeline.py` — domain-specific transformation, validation, or aggregation
-- `cli.py` — command-line entrypoint
-- `data/` — safe sample input records
-- `tests/` — reproducibility checks
-- `.github/workflows/tests.yml` — GitHub Actions test workflow
-
-## Scope and limitations
-
-This is an independent portfolio prototype, **not an employer production system**. It does not claim live cloud infrastructure, secured PHI handling, operational SLAs, or HIPAA certification. For real data, add secrets management, access controls, PII redaction, schema contracts, monitoring, and integration tests.
-
-## Suggested next iteration
-
-Wire the validated core into the Python environment, add failure injection tests, and document before/after metrics.
+This is an independent portfolio prototype, not an employer production system. Cloud platforms mentioned in the architecture are integration targets unless explicit live connector code is included. Do not claim HIPAA certification, production deployment, SLAs, or performance improvements without independently implementing and measuring them. Healthcare sample data is synthetic.
 
 ## License
 

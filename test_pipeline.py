@@ -4,12 +4,12 @@ from pipeline import run
 
 ROOT=Path(__file__).resolve().parents[1]
 class PipelineTests(unittest.TestCase):
-    def test_sample_produces_output(self):
-        with tempfile.TemporaryDirectory() as work:
-            output=Path(work)/"output.json"
-            result=run(ROOT/"data"/"sample.csv",output)
-            self.assertTrue(output.is_file())
+    def test_sample_runs_and_writes_json(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            output=Path(tmp)/'result.json'
+            result=run(ROOT/'data'/'sample.csv',output)
             self.assertIsInstance(result,dict)
-            self.assertGreater(len(result),0)
+            self.assertTrue(output.is_file())
+            self.assertEqual(result,__import__('json').loads(output.read_text()))
 
-if __name__=="__main__":unittest.main()
+if __name__=='__main__': unittest.main()

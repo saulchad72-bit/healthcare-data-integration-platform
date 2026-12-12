@@ -1,0 +1,4 @@
+source_field,target_field
+claim_id,business_key
+member_id,business_value
+event_time,event_timestamp
