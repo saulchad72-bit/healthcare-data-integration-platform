@@ -1,4 +1,4 @@
-# healthcare-claims-etl
+# healthcare-data-integration-platform
 
 Synthetic healthcare claims ingestion portfolio implementation aligned with a Senior Data Engineer skill set.
 
